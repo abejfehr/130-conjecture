@@ -1,0 +1,17 @@
+name = "Conjecture"
+version = "0.1.0"
+defaultTargets = ["Conjecture"]
+
+# Executable checker code: Mathlib-free, compiled to native code so `native_decide` is fast.
+[[lean_lib]]
+name = "LifeExec"
+globs = ["LifeExec.*"]
+precompileModules = true
+
+[[lean_lib]]
+name = "Conjecture"
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"

@@ -1,0 +1,59 @@
+enumerating clusters
+  free clusters of size 2: 5
+  free clusters of size 3: 31
+  free clusters of size 4: 430
+  free clusters of size 5: 6634
+  free clusters of size 6: 118157
+case A n=3: 31 clusters, max lifetime of dying ones = 2, memo=37
+case A n=4: 430 clusters, max lifetime of dying ones = 5, memo=513
+case A n=5: 6634 clusters, max lifetime of dying ones = 8, memo=14358
+case A n=6: 118157 clusters, max lifetime of dying ones = 46, memo=148574
+case A n=7: 2171957 clusters, max lifetime of dying ones = 86, memo=2542729
+max envelope radius: size3 = 1  size4 = 4
+max lifetime of an isolated 3/4-cluster: 5
+case B 3+3: 1587 distinct gen-1 states, memo=2543438
+case B 3+4: 23263 distinct gen-1 states, memo=2613207
+
+fate counts:
+   ('A3', 'die') 29
+   ('A3', 'per') 2
+   ('A4', 'die') 388
+   ('A4', 'per') 42
+   ('A5', 'die') 5800
+   ('A5', 'esc') 9
+   ('A5', 'per') 825
+   ('A6', 'die') 99681
+   ('A6', 'esc') 421
+   ('A6', 'per') 18055
+   ('A7', 'die') 1763000
+   ('A7', 'esc') 13279
+   ('A7', 'per') 395674
+   ('A7', 'unres') 4
+   ('B3+3', 'die') 513
+   ('B3+3', 'per') 1074
+   ('B3+4', 'die') 5837
+   ('B3+4', 'esc') 151
+   ('B3+4', 'per') 17273
+   ('B3+4', 'unres') 2
+
+longest-lived dying patterns:
+   130  pair3+4    ((0, 0), (0, 1), (0, 2), (2, 1), (5, 1), (6, 1), (6, 2))
+   130  pair3+4    ((0, 0), (0, 1), (0, 2), (2, 1), (5, 0), (6, 0), (6, 1))
+   130  pair3+4    ((0, 0), (0, 1), (0, 2), (0, 6), (1, 6), (1, 7), (2, 1))
+   130  pair3+4    ((0, 0), (0, 5), (0, 6), (0, 7), (1, 0), (1, 1), (2, 6))
+   130  pair3+4    ((0, 6), (1, 0), (1, 1), (1, 2), (1, 6), (1, 7), (3, 1))
+   130  pair3+4    ((0, 0), (1, 0), (1, 1), (1, 5), (1, 6), (1, 7), (3, 6))
+   130  pair3+4    ((0, 1), (1, 1), (1, 2), (6, 0), (6, 1), (6, 2), (8, 1))
+   130  pair3+4    ((0, 0), (1, 0), (1, 1), (6, 0), (6, 1), (6, 2), (8, 1))
+   129  pair3+4    ((0, 0), (0, 2), (1, 1), (2, 1), (6, 1), (7, 1), (7, 2))
+   129  pair3+4    ((0, 0), (0, 2), (1, 1), (2, 1), (6, 0), (7, 0), (7, 1))
+   129  pair3+4    ((0, 0), (0, 2), (1, 1), (1, 6), (2, 1), (2, 6), (2, 7))
+   129  pair3+4    ((0, 5), (0, 7), (1, 0), (1, 6), (2, 0), (2, 1), (2, 6))
+
+unresolved (no repeat within 3000 gens): 6
+   ((0, 0), (0, 1), (0, 2), (0, 5), (0, 6), (1, 3), (2, 5))
+   ((0, 0), (0, 1), (0, 2), (1, 0), (1, 3), (2, 4), (3, 5))
+   ((0, 0), (0, 1), (0, 2), (0, 5), (1, 3), (1, 6), (2, 5))
+   ((0, 0), (0, 1), (0, 2), (0, 5), (1, 3), (2, 5), (2, 6))
+   ((0, 0), (0, 1), (0, 2), (3, 1), (3, 2), (4, 2), (5, 3))
+   ((0, 0), (1, 2), (1, 3), (2, 2), (5, 2), (5, 3), (5, 4))
