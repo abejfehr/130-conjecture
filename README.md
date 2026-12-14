@@ -13,6 +13,24 @@ theorem Life.max_lifetime_seven :
 The proof contains no `sorry`. The only trusted computation is `native_decide`; see
 [Trust](#trust).
 
+## Scope: this is about patterns that die
+
+The theorem covers only patterns that **eventually become empty**. It does *not* say that
+every 7-cell pattern settles within 130 generations, and that statement is false:
+
+- **Acorn** is a 7-cell pattern. It runs for 5,206 generations before it stabilizes, at 633
+  cells, and gliders that never stop escape from it. It never dies.
+- About a fifth of all 7-cell clusters never die (see the table below). Some settle into
+  still lifes or oscillators. Others, like Acorn, throw off gliders forever.
+
+So the precise claim is: among patterns of at most 7 cells *that die out*, none lasts past
+generation 130, and Die Hard lasts exactly 130. The hypothesis `DiesOut (ofList S)` in
+`diehard_conjecture` is essential.
+
+Patterns that never die still have to be handled. If one were misclassified, it could hide
+a longer-lived dying pattern. The proof shows each one never becomes empty, either by
+reaching a repeated state or by an [escape certificate](docs/escape-certificates.md).
+
 ## Build
 
 ```
@@ -24,6 +42,39 @@ The toolchain is pinned in `lean-toolchain`; install it with elan. The project d
 Mathlib `v4.36.0`, whose prebuilt cache `cache get` downloads. `Conjecture/Certificate.lean`
 takes about two hours and a few GB of memory, because it builds and checks the full fate
 table natively.
+
+## The certificate: check it without Lean
+
+The finite computation at the heart of the proof is published as a standalone file: the
+[`certificate-v1` release](https://github.com/abejfehr/130-conjecture/releases/tag/certificate-v1),
+asset `certificate.tsv.gz`. It is 39 MB compressed and 203 MB as text.
+
+- It has **2,439,347** entries:
+  - 1,881,102 states that die, each with its exact lifetime;
+  - 558,136 states that are immortal because they reach a repeated state or an immortal
+    state;
+  - **109** states that are immortal by
+    [escape certificate](docs/escape-certificates.md).
+- `sha256(certificate.tsv) = a95c1223961933e91eed0b98dafcef39d366d1326d7e3314b13b717c0ef8e4c8`
+- `sha256(certificate.tsv.gz) = 457327930b8d1e3c600ef08059614c0084decf799e38b0c2cb207cab3df287e7`
+- The format, and exactly what must be checked, are in
+  [docs/certificate-format.md](docs/certificate-format.md).
+- [`verify/verify_certificate.py`](verify/verify_certificate.py) is an independent checker.
+  It is about 360 lines of standard-library Python and shares no code with the Lean
+  development. It re-checks every entry and every escape certificate. It also re-enumerates
+  every cluster and close pair the proof needs, and confirms that each one is covered:
+
+  ```
+  python3 verify/verify_certificate.py certificate.tsv.gz   # ~10 minutes, prints CERTIFICATE OK
+  ```
+
+- To regenerate the file byte for byte from the Lean sources:
+  `lake exe export-cert | LC_ALL=C sort > certificate.tsv`
+
+**How escape certificates work.** The novel ingredient is the escape certificate. It is a
+finite, checkable proof that debris plus gliders never dies, using linear functionals whose
+gaps can only grow. [docs/escape-certificates.md](docs/escape-certificates.md) explains it,
+with diagrams drawn from a real certificate.
 
 ## Layout
 
@@ -53,6 +104,10 @@ Two libraries:
 | `Conjecture/Certificate.lean` | `allOK_true : allOK () = true := by native_decide` |
 | `Conjecture/DieHard.lean` | Die Hard is empty at gen 130 and nonempty before (`native_decide`) |
 | `Conjecture/Statement.lean` | `diehard_conjecture`, `max_lifetime_seven` |
+| `scripts/ExportCert.lean` | `lake exe export-cert`: writes the fate table as the published certificate |
+| `scripts/Axioms.lean` | prints the axioms of the main theorem |
+| `verify/verify_certificate.py` | independent Python checker for the certificate |
+| `docs/` | escape-certificate write-up, certificate format, figures (`docs/figures/make_figures.py`) |
 | `search/search.py` | exploratory Python search that guided the lemma plan |
 
 ## Proof outline
@@ -100,7 +155,14 @@ distinct clusters are ≥ 3 apart.
 | pair 3+3 (distinct gen-1 states) | 1,587 | 513 | 1,074 | 0 | < 129 |
 | pair 3+4 (distinct gen-1 states) | 23,263 | 5,837 | 17,273 | 153 | **130** |
 
-- Every pattern that reaches 130 is Die Hard, in some orientation or placement.
+- **Die Hard is not the only 7-cell pattern that lasts exactly 130 generations.** The
+  verifier finds 16, up to rotation and reflection, and all 16 are variants of Die Hard:
+  - its 3-cell L can face any of 4 ways, all of which become the same 2×2 block in one step;
+  - that block can sit in any of 4 positions relative to the 4-cell piece;
+  - from generation 6 on, all 16 are the same state up to symmetry.
+
+  So 130 is the maximum, and every pattern attaining it is Die Hard, or Die Hard after a few
+  generations.
 - Six patterns, Acorn and its relatives, were not resolved within 3,000 generations. All
   six reach debris plus escaping gliders within 20,000 generations.
 - The Lean run reproduced this. It built 2,297,209 single clusters plus 33,339 distinct
